@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoinbroNews</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:#080808;color:#F0F0F0;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:#D4A017}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:rgba(8,8,8,0.95);border-bottom:1px solid rgba(212,160,23,0.12)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:#D4A017}
+.nav-tag{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(212,160,23,0.6);border:1px solid rgba(212,160,23,0.2);padding:4px 10px}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 60px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,160,23,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(212,160,23,0.05) 1px,transparent 1px);background-size:40px 40px}
+.hero-glow{position:absolute;width:280px;height:280px;background:radial-gradient(circle,rgba(212,160,23,0.15) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:0.6;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+.badge{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(212,160,23,0.08);border:1px solid rgba(212,160,23,0.25);padding:6px 16px;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#D4A017;margin-bottom:24px}
+.dot{width:5px;height:5px;background:#D4A017;border-radius:50%;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.hero-title{position:relative;z-index:2;font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,18vw,140px);line-height:0.88;margin-bottom:20px}
+.t1{color:#D4A017;display:block}
+.t2{color:transparent;-webkit-text-stroke:1px rgba(192,192,192,0.3);display:block}
+.hero-sub{position:relative;z-index:2;font-size:14px;font-weight:300;color:#777;max-width:300px;line-height:1.8;margin-bottom:36px}
+.hero-btns{position:relative;z-index:2;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn-gold{background:#D4A017;color:#000;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:13px 28px;text-decoration:none}
+.btn-out{background:transparent;color:#777;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:12px 28px;border:1px solid rgba(255,255,255,0.12);text-decoration:none}
+.ticker{background:rgba(212,160,23,0.06);border-top:1px solid rgba(212,160,23,0.12);border-bottom:1px solid rgba(212,160,23,0.12);padding:10px 0;overflow:hidden}
+.ticker-track{display:flex;gap:48px;animation:tick 22s linear infinite;white-space:nowrap}
+.ticker-item{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#D4A017;flex-shrink:0}
+.ticker-item::after{content:' ◆';opacity:0.3}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;background:#0C0C0C;border-bottom:1px solid rgba(255,255,255,0.04)}
+.stat{text-align:center;padding:24px 28px;border-right:1px solid rgba(255,255,255,0.04)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#D4A017;line-height:1}
+.stat-l{font-size:10px;color:#555;letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+.section{padding:64px 20px}
+.sec-label{display:flex;align-items:center;gap:12px;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#D4A017;margin-bottom:14px}
+.sec-label::after{content:'';width:36px;height:1px;background:rgba(212,160,23,0.3)}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,8vw,56px);line-height:1;margin-bottom:12px}
+.sec-title span{color:#D4A017}
+.sec-desc{font-size:14px;color:#555;line-height:1.8;max-width:380px}
+.about{background:#0C0C0C}
+.logo-box{background:#080808;border:1px solid rgba(212,160,23,0.15);padding:36px;text-align:center;margin:36px 0 20px}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:52px;color:#D4A017;letter-spacing:4px;line-height:1}
+.logo-small{font-size:24px;display:block;color:#888;letter-spacing:8px}
+.logo-line{width:50px;height:2px;background:#D4A017;margin:14px auto 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{background:rgba(212,160,23,0.07);border:1px solid rgba(212,160,23,0.18);color:#D4A017;padding:5px 12px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:1fr;gap:2px;margin-top:36px}
+.card{background:#0E0E0E;padding:28px 20px;border-bottom:2px solid transparent;transition:all 0.3s}
+.card:hover{background:#131313;border-bottom-color:#D4A017}
+.card-icon{font-size:28px;margin-bottom:14px;display:block}
+.card-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:8px}
+.card-desc{font-size:13px;color:#555;line-height:1.7}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:36px}
+.platform{background:#080808;border:1px solid rgba(255,255,255,0.05);padding:22px 14px;text-align:center;text-decoration:none;display:block;transition:all 0.25s}
+.platform:hover{border-color:rgba(212,160,23,0.3);transform:translateY(-3px)}
+.platform-icon{font-size:26px;margin-bottom:8px}
+.platform-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#DDD;margin-bottom:4px}
+.platform-handle{font-size:11px;color:#D4A017}
+.mission{background:#080808;text-align:center;padding:72px 20px;border-top:1px solid rgba(212,160,23,0.08);border-bottom:1px solid rgba(212,160,23,0.08)}
+.quote{font-family:'Barlow Condensed',sans-serif;font-size:clamp(17px,5vw,32px);font-weight:600;line-height:1.5;max-width:560px;margin:0 auto;color:#CCC}
+.quote em{font-style:normal;color:#D4A017}
+.quote-attr{margin-top:20px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#444}
+.cta{background:#080808;text-align:center;padding:72px 20px}
+.cta-desc{font-size:14px;color:#555;max-width:300px;margin:10px auto 32px;line-height:1.8}
+.slinks{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.slink{display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid rgba(255,255,255,0.08);color:#666;text-decoration:none;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;transition:all 0.2s}
+.slink:hover{border-color:#D4A017;color:#D4A017}
+footer{background:#040404;border-top:1px solid rgba(255,255,255,0.04);padding:20px;text-align:center}
+.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:3px;color:#D4A017}
+.footer-copy{font-size:10px;color:#333;letter-spacing:1px;margin-top:6px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">COINBRONEWS</div>
+  <div class="nav-tag">Crypto · AI · Geo</div>
+</nav>
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="badge"><span class="dot"></span> Live Every Day</div>
+  <h1 class="hero-title">
+    <span class="t1">COINBRO</span>
+    <span class="t2">NEWS</span>
+  </h1>
+  <p class="hero-sub">Berita Crypto, AI, Geopolitik & Ekonomi dunia — cepat, tajam, setiap hari.</p>
+  <div class="hero-btns">
+    <a href="#platforms" class="btn-gold">Follow Sekarang</a>
+    <a href="#about" class="btn-out">Tentang Brand</a>
+  </div>
+</section>
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Bitcoin</span>
+    <span class="ticker-item">Ethereum</span>
+    <span class="ticker-item">AI & Tech</span>
+    <span class="ticker-item">Geopolitik</span>
+    <span class="ticker-item">Ekonomi Global</span>
+    <span class="ticker-item">DeFi</span>
+    <span class="ticker-item">Market Intel</span>
+    <span class="ticker-item">On-Chain</span>
+    <span class="ticker-item">Bitcoin</span>
+    <span class="ticker-item">Ethereum</span>
+    <span class="ticker-item">AI & Tech</span>
+    <span class="ticker-item">Geopolitik</span>
+    <span class="ticker-item">Ekonomi Global</span>
+    <span class="ticker-item">DeFi</span>
+    <span class="ticker-item">Market Intel</span>
+    <span class="ticker-item">On-Chain</span>
+  </div>
+</div>
+<div class="stats">
+  <div class="stat"><div class="stat-n">24K+</div><div class="stat-l">TikTok</div></div>
+  <div class="stat"><div class="stat-n">4</div><div class="stat-l">Platform</div></div>
+  <div class="stat"><div class="stat-n">Daily</div><div class="stat-l">Update</div></div>
+  <div class="stat"><div class="stat-n">3</div><div class="stat-l">Topik</div></div>
+</div>
+<section class="section about" id="about">
+  <div class="sec-label">Brand Identity</div>
+  <h2 class="sec-title">APA ITU <span>COINBRO?</span></h2>
+  <p class="sec-desc">Media independen yang menyajikan berita & analisis kripto, AI, geopolitik, dan ekonomi — dikemas cepat dan mudah dipahami.</p>
+  <div class="logo-box">
+    <div class="logo-text">COIN<span class="logo-small">BRO</span></div>
+    <div class="logo-line"></div>
+  </div>
+  <div class="tags">
+    <span class="tag">Crypto</span>
+    <span class="tag">AI</span>
+    <span class="tag">Geopolitik</span>
+    <span class="tag">Ekonomi Makro</span>
+    <span class="tag">Market Intel</span>
+    <span class="tag">On-chain</span>
+  </div>
+</section>
+<section class="section" id="coverage" style="background:#080808">
+  <div class="sec-label">What We Cover</div>
+  <h2 class="sec-title">TOPIK <span>UTAMA</span></h2>
+  <p class="sec-desc">Tiga pilar konten CoinbroNews setiap harinya.</p>
+  <div class="cards">
+    <div class="card"><span class="card-icon">₿</span><div class="card-title">Kripto & Market</div><p class="card-desc">Bitcoin, Ethereum, altcoin, DeFi, on-chain data, dan analisis market real-time.</p></div>
+    <div class="card"><span class="card-icon">🤖</span><div class="card-title">AI & Teknologi</div><p class="card-desc">Perkembangan AI, tools terbaru, dan dampaknya terhadap industri global.</p></div>
+    <div class="card"><span class="card-icon">🌍</span><div class="card-title">Geopolitik & Ekonomi</div><p class="card-desc">Konflik global, kebijakan makro, dan dampaknya ke pasar keuangan dunia.</p></div>
+  </div>
+</section>
+<section class="section" id="platforms" style="background:#0C0C0C">
+  <div class="sec-label">Temukan Kami</div>
+  <h2 class="sec-title">PLATFORM <span>AKTIF</span></h2>
+  <p class="sec-desc">Follow CoinbroNews di semua platform.</p>
+  <div class="pgrid">
+    <a href="https://tiktok.com/@coinbronews" class="platform" target="_blank"><div class="platform-icon">🎵</div><div class="platform-name">TikTok</div><div class="platform-handle">@CoinbroNews</div></a>
+    <a href="https://x.com/coinbroid" class="platform" target="_blank"><div class="platform-icon">🐦</div><div class="platform-name">Twitter</div><div class="platform-handle">@coinbroid</div></a>
+    <a href="https://instagram.com/coinbronews" class="platform" target="_blank"><div class="platform-icon">📸</div><div class="platform-name">Instagram</div><div class="platform-handle">@CoinbroNews</div></a>
+    <a href="https://threads.net/@coinbronews" class="platform" target="_blank"><div class="platform-icon">🧵</div><div class="platform-name">Threads</div><div class="platform-handle">@CoinbroNews</div></a>
+  </div>
+</section>
+<div class="mission">
+  <p class="quote">"Informasi yang tepat, di saat yang tepat — itulah yang membedakan <em>investor cerdas</em> dari yang sekadar ikut-ikutan."</p>
+  <div class="quote-attr">— Misi CoinbroNews</div>
+</div>
+<section class="cta" id="contact">
+  <div class="sec-label" style="justify-content:center">Get In Touch</div>
+  <h2 class="sec-title">FOLLOW <span>@COINBRO</span></h2>
+  <p class="cta-desc">Dunia bergerak cepat. Jangan sampai ketinggalan.</p>
+  <div class="slinks">
+    <a href="https://tiktok.com/@coinbronews" class="slink" target="_blank">🎵 TikTok</a>
+    <a href="https://x.com/coinbroid" class="slink" target="_blank">🐦 Twitter</a>
+    <a href="https://instagram.com/coinbronews" class="slink" target="_blank">📸 Instagram</a>
+    <a href="https://threads.net/@coinbronews" class="slink" target="_blank">🧵 Threads</a>
+  </div>
+</section>
+<footer>
+  <div class="footer-brand">COINBRONEWS</div>
+  <div class="footer-copy">© 2025 CoinbroNews · Crypto · AI · Geopolitik</div>
+</footer>
+</body>
+</html>
