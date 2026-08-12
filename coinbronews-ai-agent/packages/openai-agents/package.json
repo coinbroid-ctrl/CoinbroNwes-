@@ -1,0 +1,14 @@
+{
+  "name": "@openai/agents",
+  "version": "0.0.0-local",
+  "description": "Local compatibility package for the OpenAI Agents SDK surface used by CoinbroNwes when npm registry access is unavailable.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

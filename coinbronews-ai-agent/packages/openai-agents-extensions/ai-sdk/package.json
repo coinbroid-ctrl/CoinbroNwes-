@@ -1,0 +1,14 @@
+{
+  "name": "@openai/agents-extensions",
+  "version": "0.0.0-local",
+  "description": "Local AI SDK adapter package for the CoinbroNwes OpenAI Agents SDK architecture.",
+  "type": "module",
+  "exports": {
+    "./ai-sdk": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "engines": { "node": ">=20" }
+}
