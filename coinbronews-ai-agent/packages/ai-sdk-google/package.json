@@ -1,0 +1,10 @@
+{
+  "name": "@ai-sdk/google",
+  "version": "0.0.0-local",
+  "description": "Local Gemini provider compatible with the Vercel AI SDK model shape used by CoinbroNwes.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "engines": { "node": ">=20" }
+}

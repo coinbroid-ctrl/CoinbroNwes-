@@ -1,0 +1,25 @@
+{
+  "name": "coinbronews-ai-agent",
+  "version": "0.1.0",
+  "description": "Foundation TypeScript project for the CoinbroNwes AI news agent.",
+  "type": "module",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "npm run build && node dist/src/index.js",
+    "build": "npm run build:agents && npm run build:agents-extensions && npm run build:google && tsc --project tsconfig.json",
+    "build:agents": "tsc --project packages/openai-agents/tsconfig.json",
+    "build:agents-extensions": "tsc --project packages/openai-agents-extensions/ai-sdk/tsconfig.json",
+    "build:google": "tsc --project packages/ai-sdk-google/tsconfig.json",
+    "test": "npm run build && node --test dist/test/**/*.test.js",
+    "test:live": "RUN_LIVE_AGENT_TEST=true npm test"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "file:packages/ai-sdk-google",
+    "@openai/agents": "file:packages/openai-agents",
+    "@openai/agents-extensions": "file:packages/openai-agents-extensions/ai-sdk"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
