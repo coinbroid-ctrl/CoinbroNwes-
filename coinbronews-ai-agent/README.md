@@ -49,13 +49,13 @@ npm run dev -- "Say hello from the CoinbroNwes AI news agent."
 
 ## Test
 
-The default test suite validates that the Gemini-backed agent can be constructed without making a live API call:
+The default test suite is fully offline and deterministic. It validates that the Gemini-backed agent can be constructed without `GEMINI_API_KEY` and that credential validation only happens when a live run is requested:
 
 ```bash
 npm test
 ```
 
-To confirm the agent can run successfully against Gemini, set `GEMINI_API_KEY` and run:
+To confirm the agent can run successfully against Gemini, set `GEMINI_API_KEY` in your environment or local `.env` file and run:
 
 ```bash
 npm run test:live

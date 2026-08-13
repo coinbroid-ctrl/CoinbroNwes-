@@ -2,17 +2,51 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { isTracingDisabled } from '@openai/agents';
+import { loadConfig, requireGeminiKey } from '../src/config.js';
 import { createCoinbroNewsAgent, runCoinbroNewsAgent } from '../src/agent.js';
 
-test('creates the configured CoinbroNwes AI news agent with Gemini', () => {
-  const agent = createCoinbroNewsAgent();
+function withTemporaryEnv(key: string, value: string | undefined, callback: () => void): void {
+  const originalValue = process.env[key];
 
-  assert.equal(agent.name, 'CoinbroNwes News Agent');
-  assert.equal(isTracingDisabled(), true);
+  if (value === undefined) {
+    delete process.env[key];
+  } else {
+    process.env[key] = value;
+  }
+
+  try {
+    callback();
+  } finally {
+    if (originalValue === undefined) {
+      delete process.env[key];
+    } else {
+      process.env[key] = originalValue;
+    }
+  }
+}
+
+test('creates the configured CoinbroNwes AI news agent with Gemini without credentials', () => {
+  withTemporaryEnv('GEMINI_API_KEY', undefined, () => {
+    const agent = createCoinbroNewsAgent();
+
+    assert.equal(agent.name, 'CoinbroNwes News Agent');
+    assert.equal(isTracingDisabled(), true);
+  });
 });
 
-test('does not require an OpenAI API key', () => {
-  assert.equal(process.env.OPENAI_API_KEY, undefined);
+test('uses deterministic Gemini configuration defaults offline', () => {
+  withTemporaryEnv('GEMINI_API_KEY', undefined, () => {
+    withTemporaryEnv('GEMINI_MODEL', undefined, () => {
+      const config = loadConfig();
+
+      assert.equal(config.geminiApiKey, undefined);
+      assert.equal(config.geminiModel, 'gemini-2.0-flash');
+      assert.throws(
+        () => requireGeminiKey(config),
+        /GEMINI_API_KEY is required/,
+      );
+    });
+  });
 });
 
 test('runs successfully with Gemini when live credentials are enabled', async (t) => {
